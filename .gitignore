@@ -1,0 +1,6 @@
+checkpoints/
+video_depth_vis/
+metric_depth/checkpoints/
+metric_depth/output/
+depthanythingv2/
+*.pyc

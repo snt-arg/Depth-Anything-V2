@@ -1,0 +1,19 @@
+procs:
+  ros1bag_play:
+    shell: 'bash -c "source /opt/ros/noetic/setup.bash && set use_sim_time true && rosbag play ~/X9\ Pro/LuxDSD/Rosbag/ds_graphs_datasets/MASOS.bag --clock -r 0.1"'
+    autostart: false
+  ros1bag_record:
+    shell: 'bash -c "source /opt/ros/noetic/setup.bash && rosbag record -a -O ~/X9\ Pro/LuxDSD/Rosbag/ds_graphs_datasets/MASOS_depth.bag"'
+    autostart: false
+  roscore:
+    shell: 'bash -c "source /opt/ros/noetic/setup.bash && roscore"'
+    autostart: false
+  RGBToDepthNode:
+    shell: 'bash -c "source ~/workspaces/Depth-Anything-V2/depthanythingv2/bin/activate && source /opt/ros/noetic/setup.bash && python ~/workspaces/Depth-Anything-V2/metric_depth/rgb_to_depth_node.py"'
+    autostart: true
+  ros_bridge:
+    shell: 'bash -c "source /opt/ros/noetic/setup.bash && source /opt/ros/foxy/setup.bash && ros2 run ros1_bridge dynamic_bridge --bridge-all-topics"'
+    autostart: false
+  rviz:
+    shell: 'bash -c "source /opt/ros/noetic/setup.bash && rviz"'
+    autostart: false
